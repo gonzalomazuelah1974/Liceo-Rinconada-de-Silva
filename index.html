@@ -1,0 +1,2032 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liceo Rinconada de Silva - Putaendo</title>
+    <meta name="description" content="Sitio web oficial del Liceo Rinconada de Silva en Putaendo. Una institución pública, inclusiva y de excelencia con arraigo e identidad rural.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS RESET & VARIABLES */
+        :root {
+            --primary: #0f2b5c;       /* Azul institucional profundo */
+            --primary-light: #1b3d75;
+            --primary-dark: #071733;
+            --secondary: #d4af37;     /* Dorado cálido */
+            --accent: #2d7a4d;        /* Verde del valle */
+            --bg-light: #f8fafc;
+            --bg-card: #ffffff;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --text-light: #ffffff;
+            --border-radius: 16px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --box-shadow: 0 10px 30px -10px rgba(15, 43, 92, 0.1);
+            --box-shadow-hover: 0 20px 40px -15px rgba(15, 43, 92, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* HEADER & NAVIGATION */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(15, 43, 92, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            background: var(--primary-dark);
+            padding: 8px 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 0;
+            transition: var(--transition);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .nav-logo img {
+            width: 45px;
+            height: auto;
+            filter: drop-shadow(0 2px 5px rgba(0,0,0,0.2));
+            transition: var(--transition);
+        }
+
+        .nav-logo span {
+            font-family: 'Outfit', sans-serif;
+            color: var(--text-light);
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+            padding: 6px 0;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover {
+            color: var(--text-light);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-btn {
+            background-color: var(--secondary);
+            color: var(--primary-dark);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition);
+            border: 1px solid var(--secondary);
+        }
+
+        .nav-btn:hover {
+            background-color: transparent;
+            color: var(--secondary);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+        }
+
+        /* MOBILE MENU TOGGLE */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background-color: var(--text-light);
+            margin: 5px 0;
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(rgba(7, 23, 51, 0.75), rgba(15, 43, 92, 0.85)), url('fachada liceo.jpg') no-repeat center center/cover;
+            background-attachment: fixed;
+            color: var(--text-light);
+            text-align: center;
+            padding: 120px 24px 80px 24px;
+            overflow: hidden;
+        }
+
+        /* Decorative background shapes */
+        .hero::before {
+            content: '';
+            position: absolute;
+            bottom: -100px;
+            left: -100px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(212,175,55,0.15) 0%, rgba(212,175,55,0) 70%);
+            border-radius: 50%;
+            filter: blur(50px);
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(45,122,77,0.15) 0%, rgba(45,122,77,0) 70%);
+            border-radius: 50%;
+            filter: blur(60px);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 5;
+            max-width: 850px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-badge-container {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 16px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 24px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+            transition: var(--transition);
+        }
+
+        .hero-badge-container:hover {
+            transform: scale(1.05) rotate(5deg);
+            border-color: var(--secondary);
+            box-shadow: 0 15px 35px rgba(212, 175, 55, 0.3);
+        }
+
+        .hero-badge-container img {
+            width: 100px;
+            height: auto;
+            display: block;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            line-height: 1.15;
+            letter-spacing: -1.5px;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .hero h1 span {
+            color: var(--secondary);
+            background: linear-gradient(135deg, #ffe066 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-eslogan {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 40px;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 400;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .hero-btns {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary);
+            color: var(--primary-dark);
+            text-decoration: none;
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
+            transition: var(--transition);
+            border: 2px solid var(--secondary);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(212, 175, 55, 0.5);
+            background-color: #f7cf43;
+        }
+
+        .btn-secondary {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            transition: var(--transition);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--text-light);
+            color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(255, 255, 255, 0.2);
+        }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            z-index: 5;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 0.85rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .scroll-down svg {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+
+        /* SECTION STYLING */
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            background-color: rgba(15, 43, 92, 0.08);
+            color: var(--primary);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+        }
+
+        .section-line {
+            width: 60px;
+            height: 4px;
+            background-color: var(--secondary);
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+
+        /* SOBRE NOSOTROS SECTION */
+        #nosotros {
+            background-color: var(--bg-light);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 48px;
+            align-items: start;
+            margin-bottom: 80px;
+        }
+
+        .history-card {
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            border-left: 5px solid var(--primary);
+            transition: var(--transition);
+        }
+
+        .history-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--box-shadow-hover);
+        }
+
+        .history-card h3 {
+            font-size: 1.75rem;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .history-card p {
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            font-size: 1.05rem;
+            text-align: justify;
+        }
+
+        .mission-vision-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .mv-card {
+            background: var(--bg-card);
+            padding: 32px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .mv-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--box-shadow-hover);
+        }
+
+        .mv-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background-color: var(--secondary);
+        }
+
+        .mv-card.vision::before {
+            background-color: var(--accent);
+        }
+
+        .mv-card h3 {
+            font-size: 1.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .mv-card p {
+            color: var(--text-muted);
+            font-style: italic;
+            font-size: 1rem;
+        }
+
+        /* SELLOS EDUCATIVOS */
+        .seals-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--primary-dark);
+            margin-bottom: 40px;
+        }
+
+        .seals-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 80px;
+        }
+
+        .seal-card {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(15, 43, 92, 0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .seal-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--box-shadow-hover);
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+
+        .seal-icon-box {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            background-color: rgba(15, 43, 92, 0.05);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .seal-card:hover .seal-icon-box {
+            background-color: var(--primary);
+            color: var(--text-light);
+        }
+
+        .seal-card h4 {
+            font-size: 1.25rem;
+            color: var(--primary-dark);
+        }
+
+        .seal-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* VALORES INSTITUCIONALES */
+        .values-section {
+            background: linear-gradient(var(--primary-dark), var(--primary));
+            color: var(--text-light);
+            border-radius: var(--border-radius);
+            padding: 60px 40px;
+            margin-top: 40px;
+            box-shadow: 0 15px 40px rgba(7, 23, 51, 0.3);
+        }
+
+        .values-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .values-header h3 {
+            font-size: 2rem;
+            margin-bottom: 12px;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .value-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            backdrop-filter: blur(5px);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .value-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--secondary);
+        }
+
+        .value-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: rgba(212, 175, 55, 0.15);
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px auto;
+            font-size: 1.5rem;
+        }
+
+        .value-card h4 {
+            font-size: 1.35rem;
+            margin-bottom: 16px;
+            color: var(--secondary);
+        }
+
+        .value-card p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.95rem;
+        }
+
+        /* GALERIA CAROUSEL SECTION */
+        #galeria {
+            background-color: #ffffff;
+            position: relative;
+        }
+
+        .carousel-container {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 20px 45px rgba(0,0,0,0.15);
+            aspect-ratio: 16 / 9;
+        }
+
+        .carousel-track {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            height: 100%;
+            opacity: 0;
+            position: absolute;
+            top: 0;
+            left: 0;
+            transition: opacity 0.8s ease-in-out;
+            z-index: 1;
+        }
+
+        .carousel-slide.active {
+            opacity: 1;
+            position: relative;
+            z-index: 2;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 6s ease;
+        }
+
+        .carousel-slide.active img {
+            transform: scale(1.05);
+        }
+
+        .carousel-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(transparent, rgba(0,0,0,0.85));
+            color: var(--text-light);
+            padding: 40px 30px 20px 30px;
+            z-index: 5;
+            text-align: left;
+        }
+
+        .carousel-caption h4 {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            font-family: 'Outfit', sans-serif;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            transition: var(--transition);
+        }
+
+        .carousel-btn:hover {
+            background: var(--secondary);
+            color: var(--primary-dark);
+            border-color: var(--secondary);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .carousel-btn.prev {
+            left: 20px;
+        }
+
+        .carousel-btn.next {
+            right: 20px;
+        }
+
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .carousel-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #cbd5e1;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .carousel-dot.active {
+            background-color: var(--primary);
+            transform: scale(1.25);
+            width: 28px;
+            border-radius: 10px;
+        }
+
+        /* ACTIVIDADES Y VIDA ESCOLAR (VIDEO) */
+        #vida-escolar {
+            background-color: var(--bg-light);
+        }
+
+        .video-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(15, 43, 92, 0.2);
+            background-color: var(--primary-dark);
+            border: 3px solid #ffffff;
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+        }
+
+        .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 43, 92, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 5;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .video-overlay:hover {
+            background: rgba(15, 43, 92, 0.2);
+        }
+
+        .video-play-btn {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: var(--secondary);
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.5);
+            transition: var(--transition);
+            border: none;
+            padding-left: 6px; /* Align play triangle center */
+        }
+
+        .video-play-btn svg {
+            width: 30px;
+            height: 30px;
+            fill: currentColor;
+        }
+
+        .video-overlay.playing {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .video-description {
+            text-align: center;
+            max-width: 600px;
+            margin: 30px auto 0 auto;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        /* LOCALIDAD RINCONADA DE SILVA */
+        #localidad {
+            background-color: #ffffff;
+        }
+
+        .local-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .local-content h3 {
+            font-size: 2rem;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+        }
+
+        .local-content p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+            text-align: justify;
+        }
+
+        .local-bullets {
+            list-style: none;
+            margin-top: 24px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .local-bullets li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+            color: var(--primary);
+        }
+
+        .local-bullets svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--secondary);
+        }
+
+        .local-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .local-img-wrapper {
+            position: relative;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            aspect-ratio: 4/3;
+        }
+
+        .local-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .local-img-wrapper:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Main featured image spans 2 rows */
+        .local-img-wrapper.featured {
+            grid-row: span 2;
+            aspect-ratio: auto;
+            height: 100%;
+        }
+
+        .local-img-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: var(--text-light);
+            padding: 20px 16px 12px 16px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* CONTACT FORM SECTION */
+        #contacto {
+            background-color: var(--bg-light);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 48px;
+            align-items: start;
+        }
+
+        .contact-info {
+            background: var(--primary);
+            color: var(--text-light);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-info::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 150px;
+            height: 150px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+        }
+
+        .contact-info h3 {
+            font-size: 1.75rem;
+            margin-bottom: 24px;
+            color: var(--secondary);
+        }
+
+        .contact-info p {
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 30px;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .contact-icon {
+            width: 44px;
+            height: 44px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary);
+            flex-shrink: 0;
+        }
+
+        .contact-icon svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        .contact-text h4 {
+            font-size: 1.05rem;
+            margin-bottom: 4px;
+        }
+
+        .contact-text p {
+            margin: 0;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+        }
+
+        .contact-social {
+            display: flex;
+            gap: 16px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .social-link:hover {
+            background-color: var(--secondary);
+            color: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        .contact-form-card {
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group.full {
+            margin-bottom: 30px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--primary-dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid #e2e8f0;
+            background-color: #f8fafc;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            background-color: #ffffff;
+            box-shadow: 0 0 0 3px rgba(15, 43, 92, 0.15);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .btn-submit {
+            background-color: var(--primary);
+            color: var(--text-light);
+            border: none;
+            padding: 16px 36px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-family: inherit;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 10px 25px rgba(15, 43, 92, 0.2);
+        }
+
+        .btn-submit:hover {
+            background-color: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(15, 43, 92, 0.35);
+        }
+
+        .btn-submit svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+            transition: var(--transition);
+        }
+
+        .btn-submit:hover svg {
+            transform: translateX(4px);
+        }
+
+        /* MODAL DE CONFIRMACIÓN SIMULADO */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(7, 23, 51, 0.6);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-card {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 450px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+            transform: scale(0.9);
+            transition: var(--transition);
+        }
+
+        .modal-overlay.active .modal-card {
+            transform: scale(1);
+        }
+
+        .modal-success-icon {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background-color: rgba(45, 122, 77, 0.1);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px auto;
+        }
+
+        .modal-success-icon svg {
+            width: 36px;
+            height: 36px;
+            fill: currentColor;
+        }
+
+        .modal-card h4 {
+            font-size: 1.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 12px;
+        }
+
+        .modal-card p {
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        .btn-modal-close {
+            background-color: var(--primary);
+            color: var(--text-light);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-modal-close:hover {
+            background-color: var(--primary-light);
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--primary-dark);
+            color: var(--text-light);
+            padding: 60px 0 30px 0;
+            border-top: 2px solid var(--secondary);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1.2fr;
+            gap: 48px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.25rem;
+            margin-bottom: 24px;
+            color: var(--secondary);
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background-color: var(--secondary);
+        }
+
+        .footer-about img {
+            width: 50px;
+            height: auto;
+            margin-bottom: 16px;
+        }
+
+        .footer-about p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+            padding-left: 6px;
+        }
+
+        .footer-contact-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+        }
+
+        .footer-contact-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .footer-contact-list svg {
+            width: 18px;
+            height: 18px;
+            fill: var(--secondary);
+            flex-shrink: 0;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 30px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.85rem;
+        }
+
+        /* KEYFRAMES FOR ANIMATIONS */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translate(-50%, 0);
+            }
+            40% {
+                transform: translate(-50%, -10px);
+            }
+            60% {
+                transform: translate(-50%, -5px);
+            }
+        }
+
+        /* RESPONSIVE MEDIA QUERIES */
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .seals-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .values-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-grid, .local-grid, .contact-grid {
+                gap: 32px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 10px 0;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                left: 100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background-color: var(--primary-dark);
+                flex-direction: column;
+                justify-content: center;
+                gap: 40px;
+                transition: var(--transition);
+                z-index: 999;
+                padding: 40px;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-link {
+                font-size: 1.25rem;
+            }
+
+            /* Change Hamburger icon to 'X' when active */
+            .menu-toggle.active span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 6px);
+            }
+            .menu-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+            .menu-toggle.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(5px, -6px);
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-eslogan {
+                font-size: 1.1rem;
+            }
+
+            .hero-btns {
+                flex-direction: column;
+                width: 100%;
+                max-width: 320px;
+                margin: 0 auto;
+            }
+
+            .btn-primary, .btn-secondary {
+                width: 100%;
+                text-align: center;
+            }
+
+            section {
+                padding: 70px 0;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .about-grid, .local-grid, .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .seals-grid, .values-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .local-gallery {
+                order: 2;
+            }
+
+            .local-content {
+                order: 1;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION HEADER -->
+    <header id="main-header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="#inicio" class="nav-logo">
+                    <img src="insignia liceo.jpg" alt="Insignia Liceo Rinconada de Silva">
+                    <span>Liceo Rinconada de Silva</span>
+                </a>
+                
+                <button class="menu-toggle" id="mobile-toggle" aria-label="Abrir menú">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="#inicio" class="nav-link">Inicio</a></li>
+                    <li><a href="#nosotros" class="nav-link">Sobre Nosotros</a></li>
+                    <li><a href="#galeria" class="nav-link">Galería</a></li>
+                    <li><a href="#vida-escolar" class="nav-link">Vida Escolar</a></li>
+                    <li><a href="#localidad" class="nav-link">Localidad</a></li>
+                    <li><a href="#contacto" class="nav-btn">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <div class="hero-badge-container">
+                <img src="insignia liceo.jpg" alt="Insignia Liceo Rinconada de Silva">
+            </div>
+            <h1>Liceo <span>Rinconada de Silva</span></h1>
+            <p class="hero-eslogan">Educación pública, inclusiva y de calidad desde nuestra identidad rural, formando personas íntegras y comprometidas con su entorno.</p>
+            <div class="hero-btns">
+                <a href="#nosotros" class="btn-primary">Conócenos</a>
+                <a href="#contacto" class="btn-secondary">Contacto</a>
+            </div>
+        </div>
+        <a href="#nosotros" class="scroll-down" aria-label="Desplazarse hacia abajo">
+            <span>Explorar</span>
+            <svg viewBox="0 0 24 24">
+                <path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"/>
+            </svg>
+        </a>
+    </section>
+
+    <!-- SOBRE NOSOTROS SECTION -->
+    <section id="nosotros">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Institucional</span>
+                <h2 class="section-title">Sobre Nuestro Liceo</h2>
+                <div class="section-line"></div>
+            </div>
+
+            <div class="about-grid">
+                <!-- Historia -->
+                <div class="history-card">
+                    <h3>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="color: var(--secondary)">
+                            <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4M12.5,7V12.25L17,14.92L16.25,16.15L11,13V7H12.5Z"/>
+                        </svg>
+                        Nuestra Historia
+                    </h3>
+                    <p>El <strong>Liceo Rinconada de Silva</strong> nace el 27 de mayo de 1956, fruto de la fusión de la Escuela N°34 de varones y la Escuela N°40 de damas. En sus inicios, estuvo emplazado en la histórica casona colonial que perteneció a don José Manuel Salinas, bajo la dirección de la Sra. Emilia Cartes Mora.</p>
+                    <p>En octubre de 1963, se crea en el establecimiento el internado femenino, transformándose en la Escuela Hogar N°53, rebautizada más tarde en 1986 como Escuela Hogar N°105. En el año 1987, asume oficialmente la categoría de <strong>Liceo</strong> con la inauguración de su actual infraestructura, diseñada especialmente para acoger a estudiantes provenientes de todos los sectores rurales de la comuna de Putaendo, expandiéndose sucesivamente a la enseñanza media.</p>
+                    <p>El 11 de junio de 2018, por reconocimiento oficial de la Seremi de Educación, cambia su nombre al actual, consolidando un profundo lazo de identidad, pertenencia y orgullo local con los vecinos y la comunidad del valle.</p>
+                </div>
+
+                <!-- Mision y Vision -->
+                <div class="mission-vision-wrapper">
+                    <div class="mv-card vision">
+                        <h3>
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="color: var(--accent)">
+                                <path d="M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9M12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17M12,4.5C7,4.5 2.73,7.61 1,12C2.73,16.39 7,19.5 12,19.5C17,19.5 21.27,16.39 23,12C21.27,7.61 17,4.5 12,4.5Z"/>
+                            </svg>
+                            Visión
+                        </h3>
+                        <p>"Ser una comunidad educativa pública de excelencia y referente en el territorio, que forme personas íntegras, críticas, inclusivas y comprometidas con su identidad cultural y entorno, capaces de transformar su realidad con sentido ético y responsabilidad social."</p>
+                    </div>
+                    <div class="mv-card mission">
+                        <h3>
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="color: var(--secondary)">
+                                <path d="M12,11.5A2.5,2.5 0 0,1 9.5,9A2.5,2.5 0 0,1 12,6.5A2.5,2.5 0 0,1 14.5,9A2.5,2.5 0 0,1 12,11.5M12,2A7,7 0 0,0 5,9C5,14.25 12,22 12,22C12,22 19,14.25 19,9A7,7 0 0,0 12,2Z"/>
+                            </svg>
+                            Misión
+                        </h3>
+                        <p>"El Liceo Rinconada de Silva, desde su identidad rural, comunitaria y pública, entrega una educación inclusiva y de calidad que potencia el desarrollo integral de todos sus estudiantes. Promueve el aprendizaje significativo, la innovación pedagógica y la valoración del entorno local, formando personas respetuosas, solidarias y comprometidas."</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SELLOS EDUCATIVOS -->
+            <h3 class="seals-title">Nuestros Sellos Educativos</h3>
+            <div class="seals-grid">
+                <!-- Sello 1 -->
+                <div class="seal-card">
+                    <div class="seal-icon-box">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12,3A9,9 0 0,0 3,12A9,9 0 0,0 12,21A9,9 0 0,0 21,12A9,9 0 0,0 12,3M12,5A7,7 0 0,1 19,12C19,14.86 17.29,17.33 14.81,18.36L13.59,15.65C14.47,15.09 15,14.13 15,13H11V10H15V8H9V16.83L7.76,14.07C8.5,13.62 9,12.87 9,12H5A7,7 0 0,1 12,5Z"/>
+                        </svg>
+                    </div>
+                    <h4>Folclor y Deporte</h4>
+                    <p>Reconocemos la cultura local, el arte y el deporte como expresiones del desarrollo humano y de la identidad rural de la zona, fomentando el orgullo por nuestras tradiciones.</p>
+                </div>
+                <!-- Sello 2 -->
+                <div class="seal-card">
+                    <div class="seal-icon-box">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12,11.5A2.5,2.5 0 0,1 9.5,9A2.5,2.5 0 0,1 12,6.5A2.5,2.5 0 0,1 14.5,9A2.5,2.5 0 0,1 12,11.5M12,2A7,7 0 0,0 5,9C5,14.25 12,22 12,22C12,22 19,14.25 19,9A7,7 0 0,0 12,2Z"/>
+                        </svg>
+                    </div>
+                    <h4>Identidad Local</h4>
+                    <p>Promovemos la preservación, el conocimiento y la valoración del patrimonio natural, cultural e histórico de Rinconada de Silva y de la comuna de Putaendo.</p>
+                </div>
+                <!-- Sello 3 -->
+                <div class="seal-card">
+                    <div class="seal-icon-box">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M16,13C15.71,13 15.38,13 15.03,13.05C16.19,13.89 17,15 17,16.5V19H23V16.5C23,14.17 18.33,13 16,13M8,13C5.67,13 1,14.17 1,16.5V19H15V16.5C15,14.17 10.33,13 8,13M8,11A3,3 0 0,0 11,8A3,3 0 0,0 8,5A3,3 0 0,0 5,8A3,3 0 0,0 8,11M16,11A3,3 0 0,0 19,8A3,3 0 0,0 16,5A3,3 0 0,0 13,8A3,3 0 0,0 16,11Z"/>
+                        </svg>
+                    </div>
+                    <h4>Inclusión y Equidad</h4>
+                    <p>Superamos activamente las brechas del contexto rural y socioeconómico, garantizando que cada estudiante acceda a oportunidades de aprendizaje genuinas.</p>
+                </div>
+                <!-- Sello 4 -->
+                <div class="seal-card">
+                    <div class="seal-icon-box">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4M11,17H13V15H11V17M11,13H13V7H11V13Z"/>
+                        </svg>
+                    </div>
+                    <h4>Innovación Activa</h4>
+                    <p>Fomentamos el pensamiento crítico, la curiosidad intelectual y el uso contextualizado de las tecnologías en experiencias significativas interdisciplinarias.</p>
+                </div>
+                <!-- Sello 5 -->
+                <div class="seal-card">
+                    <div class="seal-icon-box">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12,2C6.5,2 2,6.5 2,12C2,17.5 6.5,22 12,22C17.5,22 22,17.5 22,12C22,6.5 17.5,2 12,2M12,4C16.4,4 20,7.6 20,12C20,14.4 18.9,16.6 17.2,18.1L15.8,16.7C17.2,15.6 18,13.9 18,12C18,8.7 15.3,6 12,6C8.7,6 6,8.7 6,12C6,13.9 6.8,15.6 8.2,16.7L6.8,18.1C5.1,16.6 4,14.4 4,12C4,7.6 7.6,4 12,4M12,8C14.2,8 16,9.8 16,12C16,13.3 15.4,14.4 14.5,15.1L13.1,13.7C13.7,13.3 14,12.7 14,12C14,10.9 13.1,10 12,10C10.9,10 10,10.9 10,12C10,12.7 10.3,13.3 10.9,13.7L9.5,15.1C8.6,14.4 8,13.3 8,12C8,9.8 9.8,8 12,8Z"/>
+                        </svg>
+                    </div>
+                    <h4>Ciudadanía Democrática</h4>
+                    <p>Formamos jóvenes conscientes de sus derechos y deberes cívicos, con bases en la justicia, participación activa y la sana convivencia democrática.</p>
+                </div>
+                <!-- Sello 6 -->
+                <div class="seal-card">
+                    <div class="seal-icon-box">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12,3C7,3 3,7 3,12C3,17 7,21 12,21C17,21 21,17 21,12C21,7 17,3 12,3M12,5C15.9,5 19,8.1 19,12C19,13.7 18.4,15.3 17.4,16.6L16,15.2C16.6,14.3 17,13.2 17,12C17,9.2 14.8,7 12,7C10.8,7 9.7,7.4 8.8,8L7.4,6.6C8.7,5.6 10.3,5 12,5M12,9C13.7,9 15,10.3 15,12C15,12.8 14.7,13.5 14.2,14.1L12.8,12.7C12.9,12.5 13,12.3 13,12C13,11.4 12.6,11 12,11C11.7,11 11.5,11.1 11.3,11.2L9.9,9.8C10.5,9.3 11.2,9 12,9M12,13C11.2,13 10.5,12.7 9.9,12.2L8.5,13.6C9.4,14.5 10.6,15 12,15C13.4,15 14.6,14.5 15.5,13.6L14.1,12.2C13.5,12.7 12.8,13 12,13Z"/>
+                        </svg>
+                    </div>
+                    <h4>Bienestar Integral</h4>
+                    <p>Priorizamos el desarrollo socioemocional, la salud mental, el autocuidado y los hábitos de vida saludable como pilares de nuestro quehacer educativo.</p>
+                </div>
+            </div>
+
+            <!-- VALORES INSTITUCIONALES -->
+            <div class="values-section">
+                <div class="values-header">
+                    <h3>Valores de Nuestra Comunidad</h3>
+                    <p>Pilares éticos que guían las relaciones y el comportamiento de todos los integrantes del Liceo.</p>
+                </div>
+                <div class="values-grid">
+                    <!-- Responsabilidad -->
+                    <div class="value-card">
+                        <div class="value-icon">R</div>
+                        <h4>Responsabilidad</h4>
+                        <p>Cumplir oportunamente con los compromisos, actuar con conciencia del rol y asumir con altura las consecuencias de nuestras decisiones y acciones.</p>
+                    </div>
+                    <!-- Respeto -->
+                    <div class="value-card">
+                        <div class="value-icon">E</div>
+                        <h4>Respeto</h4>
+                        <p>Valoración profunda de la diversidad en todas sus formas (cognitiva, cultural, religiosa), promoviendo la empatía y la deferencia en el trato.</p>
+                    </div>
+                    <!-- Tolerancia -->
+                    <div class="value-card">
+                        <div class="value-icon">T</div>
+                        <h4>Tolerancia</h4>
+                        <p>Actitud fundamental de aceptación de opiniones, ideas y comportamientos distintos a los propios, indispensable para la sana convivencia social.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERIA CAROUSEL SECTION -->
+    <section id="galeria">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Multimedia</span>
+                <h2 class="section-title">Galería Institucional</h2>
+                <div class="section-line"></div>
+            </div>
+
+            <div class="carousel-container">
+                <div class="carousel-track" id="carousel-track">
+                    <!-- Las imágenes se inyectan por JavaScript -->
+                </div>
+                
+                <button class="carousel-btn prev" id="carousel-prev" aria-label="Imagen anterior">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M15.41,16.58L10.83,12L15.41,7.41L14,6L8,12L14,18L15.41,16.58Z"/>
+                    </svg>
+                </button>
+                <button class="carousel-btn next" id="carousel-next" aria-label="Siguiente imagen">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="carousel-dots" id="carousel-dots">
+                <!-- Los puntos se inyectan por JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ACTIVIDADES Y VIDA ESCOLAR (VIDEO) -->
+    <section id="vida-escolar">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Vida Escolar</span>
+                <h2 class="section-title">Nuestro Liceo en Acción</h2>
+                <div class="section-line"></div>
+            </div>
+
+            <div class="video-wrapper">
+                <div class="video-container">
+                    <video id="liceo-video" preload="metadata" loop>
+                        <source src="video Liceo Rinconada.mp4" type="video/mp4">
+                        Tu navegador no soporta la reproducción de videos en HTML5.
+                    </video>
+                    <div class="video-overlay" id="video-overlay">
+                        <button class="video-play-btn" id="video-play-btn" aria-label="Reproducir video">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M8,5.14V19.14L19,12.14L8,5.14Z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <p class="video-description">Conozca más sobre las actividades, el entorno educativo y el testimonio de nuestra comunidad en el video institucional del Liceo Rinconada de Silva.</p>
+        </div>
+    </section>
+
+    <!-- LOCALIDAD RINCONADA DE SILVA -->
+    <section id="localidad">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Territorio</span>
+                <h2 class="section-title">Rinconada de Silva</h2>
+                <div class="section-line"></div>
+            </div>
+
+            <div class="local-grid">
+                <!-- Fotos Localidad -->
+                <div class="local-gallery">
+                    <div class="local-img-wrapper featured">
+                        <img src="Fotos Rinconada de Silva/1.jpg" alt="Localidad Rinconada de Silva - Putaendo">
+                        <div class="local-img-caption">Paisaje de la localidad</div>
+                    </div>
+                    <div class="local-img-wrapper">
+                        <img src="Fotos Rinconada de Silva/2.jpg" alt="Cristo de Madera u otra tradición">
+                        <div class="local-img-caption">Arraigo cultural y religioso</div>
+                    </div>
+                    <div class="local-img-wrapper">
+                        <img src="Fotos Rinconada de Silva/3.jpg" alt="Actividad agrícola o paisajes">
+                        <div class="local-img-caption">Entorno rural y natural</div>
+                    </div>
+                </div>
+
+                <!-- Contenido Localidad -->
+                <div class="local-content">
+                    <h3>Cuna de Tradiciones y Resiliencia</h3>
+                    <p><strong>Rinconada de Silva</strong> es una apacible y tradicional localidad rural chilena situada en la comuna de Putaendo, provincia de San Felipe de Aconcagua (Región de Valparaíso). Enclavada en el histórico y soleado valle del río Putaendo, representa una zona con una rica memoria histórica, tradiciones religiosas profundas y una activa vida comunitaria de aproximadamente 11.000 habitantes.</p>
+                    <p>Su economía se cimenta principalmente en las labores del campo, como la fruticultura (destacando plantaciones locales), el cultivo de flores y la ganadería menor (producción caprina y bovina). La identidad de la comunidad se caracteriza por la cohesión y las costumbres tradicionales heredadas de raíces campesinas y de la asimilación colonial española en la zona.</p>
+                    <p>Entre sus tesoros patrimoniales más insignes brilla el <strong>Cristo de Madera</strong>, tallado en 1935 por el artista Peter Horn. Esta obra monumental se yergue como epicentro de la fe y el turismo religioso de la zona, habiendo conmemorado recientemente en el año 2025 sus 90 años de existencia en una solemne festividad. El desarrollo cultural local también es impulsado por el Centro de Expresión Cultural (inaugurado en 2012) y populares eventos comunales como la <em>Feria de Saberes y Sabores</em>.</p>
+                    
+                    <ul class="local-bullets">
+                        <li>
+                            <svg viewBox="0 0 24 24"><path d="M12,2L1,21H23L12,2M12,6L19.53,19H4.47L12,6M11,16H13V18H11V16M11,10H13V14H11V10Z"/></svg>
+                            Putaendo, Chile
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24"><path d="M12,2L1,21H23L12,2M12,6L19.53,19H4.47L12,6M11,16H13V18H11V16M11,10H13V14H11V10Z"/></svg>
+                            Valle del Aconcagua
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24"><path d="M12,2L1,21H23L12,2M12,6L19.53,19H4.47L12,6M11,16H13V18H11V16M11,10H13V14H11V10Z"/></svg>
+                            Cristo de Madera (1935)
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24"><path d="M12,2L1,21H23L12,2M12,6L19.53,19H4.47L12,6M11,16H13V18H11V16M11,10H13V14H11V10Z"/></svg>
+                            Feria Saberes y Sabores
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contacto">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Contacto</span>
+                <h2 class="section-title">Comunícate con Nosotros</h2>
+                <div class="section-line"></div>
+            </div>
+
+            <div class="contact-grid">
+                <!-- Informacion de contacto -->
+                <div class="contact-info">
+                    <div>
+                        <h3>Información de Contacto</h3>
+                        <p>Si deseas recibir información sobre admisiones, matrículas o tienes cualquier consulta, no dudes en escribirnos.</p>
+                        
+                        <div class="contact-details">
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <svg viewBox="0 0 24 24"><path d="M20,4H4C2.89,4 2,4.89 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V6C22,4.89 21.1,4 20,4M20,8L12,13L4,8V6L12,11L20,6V8Z"/></svg>
+                                </div>
+                                <div class="contact-text">
+                                    <h4>Correo Electrónico</h4>
+                                    <p>liceorep@gmail.com</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <svg viewBox="0 0 24 24"><path d="M12,11.5A2.5,2.5 0 0,1 9.5,9A2.5,2.5 0 0,1 12,6.5A2.5,2.5 0 0,1 14.5,9A2.5,2.5 0 0,1 12,11.5M12,2A7,7 0 0,0 5,9C5,14.25 12,22 12,22C12,22 19,14.25 19,9A7,7 0 0,0 12,2Z"/></svg>
+                                </div>
+                                <div class="contact-text">
+                                    <h4>Ubicación</h4>
+                                    <p>Rinconada de Silva s/n, Putaendo, Chile</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-social">
+                        <a href="#" class="social-link" aria-label="Facebook">F</a>
+                        <a href="#" class="social-link" aria-label="Instagram">I</a>
+                        <a href="#" class="social-link" aria-label="YouTube">Y</a>
+                    </div>
+                </div>
+
+                <!-- Formulario -->
+                <div class="contact-form-card">
+                    <form id="contact-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="nombre">Nombre Completo</label>
+                                <input type="text" id="nombre" class="form-control" placeholder="Ej: Juan Pérez" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Correo Electrónico</label>
+                                <input type="email" id="email" class="form-control" placeholder="Ej: juan.perez@email.com" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="asunto">Asunto</label>
+                            <input type="text" id="asunto" class="form-control" placeholder="Ej: Consulta de matrícula" required>
+                        </div>
+                        <div class="form-group full">
+                            <label for="mensaje">Mensaje</label>
+                            <textarea id="mensaje" class="form-control" placeholder="Escriba su mensaje aquí..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit">
+                            <span>Enviar Mensaje</span>
+                            <svg viewBox="0 0 24 24">
+                                <path d="M2,21L23,12L2,3V10L17,12L2,14V21Z"/>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SUCCESS MODAL -->
+    <div class="modal-overlay" id="success-modal">
+        <div class="modal-card">
+            <div class="modal-success-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"/>
+                </svg>
+            </div>
+            <h4>¡Mensaje Enviado!</h4>
+            <p>Muchas gracias por contactarte con el Liceo Rinconada de Silva. Te responderemos a la brevedad posible.</p>
+            <button class="btn-modal-close" id="btn-modal-close">Cerrar</button>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col footer-about">
+                    <img src="insignia liceo.jpg" alt="Insignia Liceo">
+                    <p>Liceo Rinconada de Silva: tradición rural, educación inclusiva y compromiso con el futuro de nuestros jóvenes en Putaendo.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul class="footer-links">
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#nosotros">Sobre Nosotros</a></li>
+                        <li><a href="#galeria">Galería</a></li>
+                        <li><a href="#vida-escolar">Vida Escolar</a></li>
+                        <li><a href="#localidad">Localidad</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contacto Oficial</h4>
+                    <ul class="footer-contact-list">
+                        <li>
+                            <svg viewBox="0 0 24 24"><path d="M20,4H4C2.89,4 2,4.89 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V6C22,4.89 21.1,4 20,4M20,8L12,13L4,8V6L12,11L20,6V8Z"/></svg>
+                            liceorep@gmail.com
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24"><path d="M12,11.5A2.5,2.5 0 0,1 9.5,9A2.5,2.5 0 0,1 12,6.5A2.5,2.5 0 0,1 14.5,9A2.5,2.5 0 0,1 12,11.5M12,2A7,7 0 0,0 5,9C5,14.25 12,22 12,22C12,22 19,14.25 19,9A7,7 0 0,0 12,2Z"/></svg>
+                            Rinconada de Silva s/n, Putaendo
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Liceo Rinconada de Silva. Todos los derechos reservados. Diseñado para la comunidad de Putaendo.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT FOR DYNAMIC FUNCTIONALITIES -->
+    <script>
+        // Array de fotos del Liceo encontradas en la carpeta
+        const fotosLiceo = [
+            { src: 'fotos Liceo/IMG_0190.JPG', caption: 'Actividades recreativas e integración escolar' },
+            { src: 'fotos Liceo/060eb076-5382-4345-98c5-864c23999daa.jpg', caption: 'Estudiantes del Liceo Rinconada de Silva' },
+            { src: 'fotos Liceo/13cd838b-c675-4f31-98c2-cd296ed22912.jpg', caption: 'Comunidad escolar reunida en actividades académicas' },
+            { src: 'fotos Liceo/3fb7d7c0-2d22-4a6f-b95c-adb12975c45c.jpg', caption: 'Trabajo participativo y colaborativo' },
+            { src: 'fotos Liceo/4675404b-9e00-4804-9bd6-5f651fc75fac.jpg', caption: 'Talleres educativos al aire libre' },
+            { src: 'fotos Liceo/5d70d34f-d02a-4b6b-b914-530cc5db6e33.jpg', caption: 'Desarrollo pedagógico en el aula' },
+            { src: 'fotos Liceo/64ff3d9c-be7f-41af-8cab-d29eebc13cc7.jpg', caption: 'Nuestros alumnos y entorno de aprendizaje' },
+            { src: 'fotos Liceo/9d448357-4572-4487-983c-f3af78947ebd.jpg', caption: 'Encuentros deportivos e identidad institucional' },
+            { src: 'fotos Liceo/IMG_0369.JPG', caption: 'Proyectos artísticos y culturales' },
+            { src: 'fotos Liceo/IMG_0543 (2).JPG', caption: 'Experiencias de aprendizaje e innovación' },
+            { src: 'fotos Liceo/IMG_9714.JPG', caption: 'Celebraciones y folclor' },
+            { src: 'fotos Liceo/b009eb87-b827-40b6-adeb-586e52c19c6b.jpg', caption: 'Vida escolar en armonía con el entorno rural' }
+        ];
+
+        // 1. CARGA DINÁMICA DEL CAROUSEL
+        const track = document.getElementById('carousel-track');
+        const dotsContainer = document.getElementById('carousel-dots');
+
+        fotosLiceo.forEach((foto, index) => {
+            // Crear slide
+            const slide = document.createElement('div');
+            slide.className = `carousel-slide ${index === 0 ? 'active' : ''}`;
+            slide.innerHTML = `
+                <img src="${foto.src}" alt="${foto.caption}">
+                <div class="carousel-caption">
+                    <h4>${foto.caption}</h4>
+                </div>
+            `;
+            track.appendChild(slide);
+
+            // Crear dot
+            const dot = document.createElement('div');
+            dot.className = `carousel-dot ${index === 0 ? 'active' : ''}`;
+            dot.addEventListener('click', () => {
+                goToSlide(index);
+                resetCarouselTimer();
+            });
+            dotsContainer.appendChild(dot);
+        });
+
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-slide');
+        const dots = document.querySelectorAll('.carousel-dot');
+        const totalSlides = slides.length;
+
+        function goToSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            dots[currentSlide].classList.remove('active');
+            
+            currentSlide = (n + totalSlides) % totalSlides;
+            
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+        }
+
+        // Event listeners para los botones manuales
+        document.getElementById('carousel-next').addEventListener('click', () => {
+            goToSlide(currentSlide + 1);
+            resetCarouselTimer();
+        });
+
+        document.getElementById('carousel-prev').addEventListener('click', () => {
+            goToSlide(currentSlide - 1);
+            resetCarouselTimer();
+        });
+
+        // Loop automático cada 5 segundos
+        let carouselInterval = setInterval(() => {
+            goToSlide(currentSlide + 1);
+        }, 5000);
+
+        function resetCarouselTimer() {
+            clearInterval(carouselInterval);
+            carouselInterval = setInterval(() => {
+                goToSlide(currentSlide + 1);
+            }, 5000);
+        }
+
+
+        // 2. VIDEO PLAYER INTERACTION
+        const video = document.getElementById('liceo-video');
+        const videoOverlay = document.getElementById('video-overlay');
+
+        videoOverlay.addEventListener('click', () => {
+            if (video.paused) {
+                video.play();
+                video.setAttribute('controls', 'true');
+                videoOverlay.classList.add('playing');
+            } else {
+                video.pause();
+                video.removeAttribute('controls');
+                videoOverlay.classList.remove('playing');
+            }
+        });
+
+        // Hide overlay buttons when HTML5 native controls are used to pause/play
+        video.addEventListener('play', () => {
+            videoOverlay.classList.add('playing');
+            video.setAttribute('controls', 'true');
+        });
+
+        video.addEventListener('pause', () => {
+            videoOverlay.classList.remove('playing');
+        });
+
+
+        // 3. MENU RESPONSIVO MOBILE
+        const toggle = document.getElementById('mobile-toggle');
+        const navMenu = document.getElementById('nav-menu');
+        const navLinks = document.querySelectorAll('.nav-link, .nav-btn');
+
+        toggle.addEventListener('click', () => {
+            toggle.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                toggle.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+
+        // 4. HEADER BACKGROUND CHANGE ON SCROLL
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('main-header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+
+        // 5. FORMULARIO DE CONTACTO SIMULADO
+        const contactForm = document.getElementById('contact-form');
+        const successModal = document.getElementById('success-modal');
+        const btnModalClose = document.getElementById('btn-modal-close');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            // Mostrar modal de éxito
+            successModal.classList.add('active');
+            // Resetear el formulario
+            contactForm.reset();
+        });
+
+        btnModalClose.addEventListener('click', () => {
+            successModal.classList.remove('active');
+        });
+
+        // Cerrar modal al hacer click fuera del contenido
+        successModal.addEventListener('click', (e) => {
+            if (e.target === successModal) {
+                successModal.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
